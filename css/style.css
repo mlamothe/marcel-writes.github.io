@@ -758,6 +758,13 @@ a {
   text-align: center;
 }
 
+.more-note {
+  max-width: 36rem;
+  margin: 0.75rem auto 2rem;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
 .more-books .shelf {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: 760px;
@@ -1042,6 +1049,27 @@ a {
 
   .moon {
     right: 1.25rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .nav {
+    gap: 0.75rem;
+  }
+
+  .brand {
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+  }
+
+  .nav-links {
+    gap: 0.75rem;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
   }
 }
 

@@ -45,7 +45,13 @@
         "the-naked-truth": "die-nackte-wahrheit",
         "the-oceans-daughter": "die-tochter-des-ozeans"
       }
-    }
+    },
+    // One-book pages: the whole page is about Naked Nancy, so no "home" label or anchors.
+    es: { page: "/es/" },
+    fr: { page: "/fr/" },
+    it: { page: "/it/" },
+    nl: { page: "/nl/" },
+    pt: { page: "/pt/" }
   };
 
   // The store for each language when we can't tell where the visitor lives.
@@ -123,12 +129,12 @@
   // With a page in their language: link to it. Otherwise: straight to Amazon.
   var landing = LANDING[lang];
   var targets = [];
-  if (landing && !slug) {
+  if (landing && landing.home && !slug) {
     targets.push({ href: landing.page, text: landing.home });
   } else {
     for (var f = 0; f < found.length; f++) {
       targets.push(landing
-        ? { href: landing.page + "#" + landing.anchors[found[f].slug], text: found[f].title }
+        ? { href: landing.page + (landing.anchors ? "#" + landing.anchors[found[f].slug] : ""), text: found[f].title }
         : { href: storeUrl(lang, found[f].asin, country), text: found[f].title, external: true });
     }
   }
